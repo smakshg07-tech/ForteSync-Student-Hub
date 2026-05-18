@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForteSync - Student Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (dynamically rendered by sidebar.js) -->
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-rocket"></i></div>
+                <h2>ForteSync</h2>
+            </div>
+
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="classmate.html" class="nav-item">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Classmate</span>
+                </a>
+                <a href="skillswap.html" class="nav-item">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>SkillSwap</span>
+                </a>
+                <a href="expensetracker.html" class="nav-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Expense Tracker</span>
+                </a>
+                <a href="chillzone.html" class="nav-item active">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <span>Chill Zone</span>
+                </a>
+                <a href="roadmap.html" class="nav-item">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>AI Roadmap</span>
+                </a>
+                <a href="gpa.html" class="nav-item">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>GPA Calculator</span>
+                </a>
+            </nav>
+
+
+            <button class="btn-primary create-task-btn">
+                <i class="fa-solid fa-plus" style="margin-right: 8px;"></i> Create New Task
+            </button>
+
+            <div class="career-goal-widget mt-auto">
+                <div class="icon-box"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="goal-info">
+                    <span class="goal-label">Target:</span>
+                    <strong class="goal-title">AI/Machine Learning Engineer</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+<div class="header-right">
+                    <button class="icon-btn" id="theme-toggle" title="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <button class="icon-btn" title="View Notifications"><i class="fa-solid fa-bell"></i></button>
+                    <button class="icon-btn" id="quick-admin-btn" title="Owner Portal"><i
+                            class="fa-solid fa-shield-halved"></i></button>
+                    <button class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+
+                    <div class="user-profile" id="edit-profile-btn" title="Edit Profile"
+                        style="cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background 0.2s;">
+                        <div class="user-info">
+                            <span class="user-name">Alex Johnson</span>
+                            <span class="user-role">Junior • Computer Science</span>
+                        </div>
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="avatar user-avatar"
+                            style="border: 2px solid var(--accent-purple);">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-scrollable">
+                <section id="view-chillzone" class="view-section active" style="padding: 24px;">
+                    <div class="welcome-section" style="margin-bottom: 24px;">
+                        <h1 style="color:var(--text-primary); font-size: 28px; margin-bottom: 8px;">Chill Zone Hub</h1>
+                        <p style="color:var(--text-secondary);">Relax, take a breath, and focus with customized ambient sounds.</p>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <!-- Full Dedicated LoFi Music Player -->
+                        <div class="music-player card"
+                            style="flex: 2; min-width: 300px; background: linear-gradient(135deg, #a855f7, #ec4899); color: white; border:none; box-shadow:0 10px 30px rgba(168, 85, 247, 0.2);">
+                            <span class="live-tag"
+                                style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px; display:inline-block; font-size:12px; font-weight:600; letter-spacing:1px;">📻
+                                LIVE STREAM</span>
+
+                            <div style="display:flex; justify-content:center; margin: 20px 0;">
+                                <!-- Simple visualizer using CSS animation -->
+                                <div style="display:flex; gap: 6px; align-items:flex-end; height: 60px;">
+                                    <div class="bar"
+                                        style="width: 8px; height: 30%; background: white; border-radius: 4px; animation: bounce 1s ease infinite alternate;">
+                                    </div>
+                                    <div class="bar"
+                                        style="width: 8px; height: 60%; background: white; border-radius: 4px; animation: bounce 1.2s ease infinite alternate-reverse;">
+                                    </div>
+                                    <div class="bar"
+                                        style="width: 8px; height: 100%; background: white; border-radius: 4px; animation: bounce 0.8s ease infinite alternate;">
+                                    </div>
+                                    <div class="bar"
+                                        style="width: 8px; height: 40%; background: white; border-radius: 4px; animation: bounce 1.1s ease infinite alternate-reverse;">
+                                    </div>
+                                    <div class="bar"
+                                        style="width: 8px; height: 80%; background: white; border-radius: 4px; animation: bounce 0.9s ease infinite alternate;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="music-info-group"
+                                style="padding: 10px; background: rgba(0,0,0,0.1); border-radius: 12px;">
+                                <div class="music-info">
+                                    <div class="music-icon"><i class="fa-solid fa-headphones"></i></div>
+                                    <div>
+                                        <h4 class="music-title">Lofi Girl Radio</h4>
+                                        <p class="music-subtitle">Beats to relax/study to</p>
+                                    </div>
+                                </div>
+                                <button class="play-btn" id="chill-play-active"
+                                    style="width: 50px; height: 50px; font-size: 18px;"><i class="fa-solid fa-play"
+                                        style="padding-left: 3px;"></i></button>
+                            </div>
+                            <!-- A secondary audio element if they play directly from the wide view -->
+                            <audio id="lofi-audio-wide" preload="none"
+                                src="https://stream.zeno.fm/f3wvbbqmdg8uv"></audio>
+                        </div>
+
+                        <!-- Active Breathing Exercise -->
+                        <div class="card"
+                            style="flex: 1; min-width: 250px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                            <h3 style="margin-bottom: 5px;">Breathing Exercise</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 25px;">4-7-8 Technique
+                                for instant calm and focus reset.</p>
+
+                            <div class="breath-circle" id="breath-circle"
+                                style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #60a5fa); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; transition: all 4s ease-in-out; margin-bottom: 25px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);">
+                                <span id="breath-text">Ready</span>
+                            </div>
+
+                            <button class="btn-primary" id="start-breath-btn"
+                                style="padding: 10px 30px; border-radius: 20px; font-weight: 600; cursor: pointer;">Start
+                                Flow</button>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 Widgets -->
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px;">
+                        <!-- Useless Facts Widget -->
+                        <div class="card" style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30px; position: relative; overflow: hidden;">
+                            <!-- Decorative background icon -->
+                            <i class="fa-solid fa-brain" style="position: absolute; top: -20px; right: -20px; font-size: 120px; color: var(--border-color); opacity: 0.3; z-index: 0;"></i>
+                            
+                            <div style="width: 50px; height: 50px; border-radius: 12px; background: rgba(139, 92, 246, 0.1); color: var(--accent-purple); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; z-index: 1;">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <h3 style="margin-bottom: 10px; z-index: 1;">Mind-Blowing Fact</h3>
+                            <p id="fact-text" style="font-size: 15px; font-weight: 500; color: var(--text-primary); margin-bottom: 24px; min-height: 60px; display: flex; align-items: center; justify-content: center; font-style: italic; z-index: 1; line-height: 1.5;">"Click the button to learn something completely useless, yet fascinating."</p>
+                            
+                            <button class="btn-outline" id="fetch-fact-btn" style="padding: 10px 24px; border-radius: 8px; width: auto; z-index: 1;">
+                                <i class="fa-solid fa-shuffle"></i> Give Me A Fact
+                            </button>
+                        </div>
+                        
+                        <!-- Zen Scenery Gallery Widget -->
+                        <div class="card" style="flex: 1; min-width: 300px; padding: 0; position: relative; overflow: hidden; display: flex; flex-direction: column;">
+                            <div id="zen-image-container" style="flex: 1; background-image: url('https://picsum.photos/800/600?random=1'); background-size: cover; background-position: center; transition: background-image 1s ease-in-out; min-height: 220px; width: 100%;">
+                            </div>
+                            <div style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); border-top: 1px solid var(--border-color);">
+                                <div>
+                                    <h3 style="margin-bottom: 4px; font-size: 16px;">Zen Gallery</h3>
+                                    <p style="font-size: 13px; color: var(--text-muted);">A moment of calm</p>
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button class="btn-outline" id="expand-scenery-btn" style="padding: 8px 12px; border-radius: 8px; font-size: 13px;" title="View Fullscreen">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </button>
+                                    <button class="btn-primary" id="change-scenery-btn" style="padding: 8px 16px; border-radius: 8px; font-size: 13px;">
+                                        <i class="fa-solid fa-image"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Recommended Reading -->
+                    <div style="margin-top: 32px; margin-bottom: 24px;">
+                        <h2 style="font-size: 20px; color: var(--text-primary); margin-bottom: 16px;"><i class="fa-solid fa-newspaper" style="color: var(--accent-blue); margin-right: 10px;"></i> Recommended Reading</h2>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+                            
+                            <!-- Article 1 -->
+                            <a href="https://www.nature.com/articles/d41586-026-00084-z" target="_blank" class="card hoverable" style="text-decoration: none; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-left: 4px solid var(--accent-purple);">
+                                <span class="badge" style="background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); align-self: flex-start; font-size: 11px;">Mental Health</span>
+                                <h3 style="font-size: 16px; color: var(--text-primary); margin: 0; line-height: 1.4;">Student mental health is in crisis — here’s how to help</h3>
+                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">Universities, governments, academics, health-care providers and students must work together to ensure timely access to suitable mental-health support.</p>
+                            </a>
+
+                            <!-- Article 2 -->
+                            <a href="https://www.brookings.edu/articles/ais-future-for-students-is-in-our-hands/" target="_blank" class="card hoverable" style="text-decoration: none; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-left: 4px solid var(--accent-blue);">
+                                <span class="badge" style="background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); align-self: flex-start; font-size: 11px;">AI & Education</span>
+                                <h3 style="font-size: 16px; color: var(--text-primary); margin: 0; line-height: 1.4;">AI’s future for students is in our hands</h3>
+                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">Mary Burns and Rebecca Winthrop explore the role artificial intelligence will play in shaping the future of student learning and development.</p>
+                            </a>
+
+                            <!-- Article 3 -->
+                            <a href="https://www.unesco.org/en/articles/unesco-survey-two-thirds-higher-education-institutions-have-or-are-developing-guidance-ai-use" target="_blank" class="card hoverable" style="text-decoration: none; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-left: 4px solid var(--accent-green);">
+                                <span class="badge" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-green); align-self: flex-start; font-size: 11px;">Institutional Policy</span>
+                                <h3 style="font-size: 16px; color: var(--text-primary); margin: 0; line-height: 1.4;">UNESCO survey: Two-thirds of higher ed institutions developing AI guidance</h3>
+                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">A global survey reveals how universities are responding to the rapid adoption of AI by students and faculty alike.</p>
+                            </a>
+
+                            <!-- Article 4 -->
+                            <a href="https://www.nature.com/articles/d41586-025-03340-w" target="_blank" class="card hoverable" style="text-decoration: none; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-left: 4px solid var(--accent-yellow);">
+                                <span class="badge" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-yellow); align-self: flex-start; font-size: 11px;">Future of Learning</span>
+                                <h3 style="font-size: 16px; color: var(--text-primary); margin: 0; line-height: 1.4;">Universities are embracing AI: will students get smarter or stop thinking?</h3>
+                                <p style="font-size: 13px; color: var(--text-muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">Millions of students arriving at campuses are now using artificial intelligence. Worries abound regarding critical thinking and academic integrity.</p>
+                            </a>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div id="zen-lightbox" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; cursor: pointer; opacity: 0; transition: opacity 0.3s;">
+        <i class="fa-solid fa-xmark" style="position: absolute; top: 32px; right: 32px; color: white; font-size: 32px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='white'"></i>
+        <img id="zen-lightbox-img" src="" style="max-width: 90%; max-height: 90vh; border-radius: 12px; box-shadow: 0 10px 50px rgba(0,0,0,0.6); object-fit: contain; pointer-events: none;">
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startBtn = document.getElementById('start-breath-btn');
+            const breathCircle = document.getElementById('breath-circle');
+            const breathText = document.getElementById('breath-text');
+            
+            let isBreathing = false;
+            let breathInterval;
+
+            const breatheCycle = () => {
+                if(!isBreathing) return;
+                
+                // Inhale (4s)
+                breathText.innerText = "Inhale (4s)";
+                breathCircle.style.transform = "scale(1.6)";
+                breathCircle.style.background = "linear-gradient(135deg, #10b981, #34d399)";
+                breathCircle.style.boxShadow = "0 10px 40px rgba(16, 185, 129, 0.6)";
+                breathCircle.style.transition = "transform 4s ease-out, background 1s, box-shadow 1s";
+                
+                setTimeout(() => {
+                    if(!isBreathing) return;
+                    // Hold (7s)
+                    breathText.innerText = "Hold (7s)";
+                    breathCircle.style.background = "linear-gradient(135deg, #f59e0b, #fbbf24)";
+                    breathCircle.style.boxShadow = "0 10px 40px rgba(245, 158, 11, 0.6)";
+                    
+                    setTimeout(() => {
+                        if(!isBreathing) return;
+                        // Exhale (8s)
+                        breathText.innerText = "Exhale (8s)";
+                        breathCircle.style.transform = "scale(1)";
+                        breathCircle.style.background = "linear-gradient(135deg, #3b82f6, #60a5fa)";
+                        breathCircle.style.boxShadow = "0 10px 25px rgba(59, 130, 246, 0.4)";
+                        breathCircle.style.transition = "transform 8s ease-in-out, background 1s, box-shadow 1s";
+                        
+                    }, 7000);
+                }, 4000);
+            };
+
+            if (startBtn) {
+                startBtn.addEventListener('click', () => {
+                    if (isBreathing) {
+                        // Stop
+                        isBreathing = false;
+                        clearInterval(breathInterval);
+                        startBtn.innerText = "Start Flow";
+                        startBtn.style.backgroundColor = "var(--accent-blue)";
+                        breathText.innerText = "Ready";
+                        breathCircle.style.transform = "scale(1)";
+                        breathCircle.style.background = "linear-gradient(135deg, #3b82f6, #60a5fa)";
+                        breathCircle.style.boxShadow = "0 10px 25px rgba(59, 130, 246, 0.4)";
+                        breathCircle.style.transition = "transform 1s ease-out";
+                    } else {
+                        // Start
+                        isBreathing = true;
+                        startBtn.innerText = "Stop Session";
+                        startBtn.style.backgroundColor = "var(--accent-red)";
+                        
+                        // First cycle
+                        breatheCycle();
+                        // Repeat cycle every 19 seconds (4 + 7 + 8)
+                        breathInterval = setInterval(breatheCycle, 19000);
+                        
+                        // Give XP for meditating
+                        if(window.addXP) window.addXP(5, "Started Meditation Flow");
+                    }
+                });
+            }
+
+            // Facts API Logic
+            const factBtn = document.getElementById('fetch-fact-btn');
+            const factText = document.getElementById('fact-text');
+            
+            if (factBtn && factText) {
+                factBtn.addEventListener('click', async () => {
+                    factText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Fetching knowledge...';
+                    factBtn.disabled = true;
+                    
+                    try {
+                        const response = await fetch('https://uselessfacts.jsph.pl/api/v2/facts/random?language=en');
+                        const data = await response.json();
+                        
+                        factText.innerText = '"' + data.text + '"';
+                        
+                        // Give small XP for learning
+                        if(window.addXP) window.addXP(1, "Learned a new fact");
+                        
+                    } catch (error) {
+                        factText.innerText = "Oops! My brain froze. Try again!";
+                    } finally {
+                        factBtn.disabled = false;
+                    }
+                });
+            }
+
+            // Zen Background Logic
+            const sceneryBtn = document.getElementById('change-scenery-btn');
+            const expandBtn = document.getElementById('expand-scenery-btn');
+            const zenContainer = document.getElementById('zen-image-container');
+            const lightbox = document.getElementById('zen-lightbox');
+            const lightboxImg = document.getElementById('zen-lightbox-img');
+            
+            let currentImageUrl = "https://picsum.photos/1920/1080?random=1";
+            
+            // Set initial background to high-res so it looks good when expanded
+            if (zenContainer) {
+                zenContainer.style.backgroundImage = `url('${currentImageUrl}')`;
+            }
+            
+            if (sceneryBtn && zenContainer) {
+                sceneryBtn.addEventListener('click', () => {
+                    const randomId = Math.floor(Math.random() * 1000);
+                    // Always fetch high-res 1080p images for the lightbox view
+                    currentImageUrl = `https://picsum.photos/1920/1080?random=${randomId}`;
+                    
+                    sceneryBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                    
+                    // Preload image before switching to prevent white flash
+                    const tempImg = new Image();
+                    tempImg.src = currentImageUrl;
+                    tempImg.onload = () => {
+                        zenContainer.style.backgroundImage = `url('${currentImageUrl}')`;
+                        sceneryBtn.innerHTML = '<i class="fa-solid fa-image"></i> Refresh';
+                        if(window.addXP) window.addXP(1, "Enjoyed some art");
+                    };
+                });
+            }
+
+            if (expandBtn && lightbox) {
+                expandBtn.addEventListener('click', () => {
+                    lightboxImg.src = currentImageUrl;
+                    lightbox.style.display = 'flex';
+                    // small delay for CSS transition to trigger
+                    setTimeout(() => lightbox.style.opacity = '1', 10);
+                });
+
+                // Click anywhere on the lightbox to close it
+                lightbox.addEventListener('click', () => {
+                    lightbox.style.opacity = '0';
+                    setTimeout(() => lightbox.style.display = 'none', 300);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
